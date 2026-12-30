@@ -1,0 +1,25 @@
+VERIFICACIÓN FORMAL FINAL EN LEAN 4.36.0 — TEOREMA #592 DE MILO (simetria_Dp_posII_qr)
+========================================================================================
+Fecha local (Honda, Tolima): 2026-12-29
+Toolchain: leanprover/lean4:v4.36.0 + Mathlib (import mínimo Mathlib.Tactic.Ring)
+Fuente original: FORMAL_N3/AuditoriaSeccion8_10.lean (líneas 83–87)
+Compilación en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0
+
+Resultados de compilación:
+- Teorema592SimetriaDp.lean            -> EXIT_CODE_1 = 0
+- Teorema592SimetriaDpVerificado.lean  -> EXIT_CODE_2 = 0
+- Conteo de `sorry`: 0
+- Conteo de `sorryAx`: 0
+- Uso de `native_decide`: 0
+
+Auditoría `#print axioms`:
+- 'MILO.Teorema592.teorema_592_simetria_Dp_posII_qr' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema592.motor1_involucion_doble' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema592.motor2_descomposicion_bilineal' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema592.motor3_invariancia_cuadrado_y_divisibilidad' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema592.motor4_testigo_y_necesidad_signo' does not depend on any axioms
+- 'MILO.Teorema592.teorema_maestro_592' depends on axioms: [propext, Quot.sound]
+
+Auditoría independiente SymPy:
+- Identidad simbólica expand(LHS - RHS) == 0 sobre ℤ[Rp, Ip, ep, S, J, T, K]
+- Testigo (3, 2, 1, 5, 1, 7, 2): Dp = 83, Dp(τ) = -83, sin cambio de signo = 65 ≠ -83 (SYMPY_ALL_OK)

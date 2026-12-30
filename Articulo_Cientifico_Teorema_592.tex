@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Simetr\'ia antisim\'etrica $q \leftrightarrow r$ de $D_p$ en Posici\'on II (\texttt{simetria\_Dp\_posII\_qr})}\\[0.5em]
+{\large Teorema \#592 del \'Indice Maestro de MILO (\texttt{simetria\_Dp\_posII\_qr})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, la Secci\'on 8.10 del Nivel 3 ($N_3$) reduce a la mitad el espacio de configuraciones de signos en la Posici\'on II ($\omega_p = -1$) mediante la simetr\'ia de intercambio entre los primos $q \leftrightarrow r$. El Teorema \#592 del \'Indice Maestro de MILO (\texttt{simetria\_Dp\_posII\_qr}) certifica en Lean 4.36.0 + Mathlib que la expresi\'on entera $D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = \varepsilon_p I_p (TS + KJ) + R_p (KS - TJ)$ cambia exactamente de signo global al intercambiar $(S, J) \leftrightarrow (T, K)$ e invertir simult\'aneamente $\varepsilon_p \mapsto -\varepsilon_p$. Se acompa\~na de cuatro motores estructurales que demuestran el car\'acter involutivo de la transformaci\'on, la descomposici\'on en forma bilineal sim\'etrica y determinante antisim\'etrico, la invariancia exacta de $D_p^2$ y de toda divisibilidad $d \mid D_p$, y un testigo num\'erico no nulo ($(3, 2, 1, 5, 1, 7, 2) \mapsto D_p = 83$) que prueba la necesidad estricta del cambio $\varepsilon_p \mapsto -\varepsilon_p$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), Posici\'on II, simetr\'ia $q \leftrightarrow r$, forma bilineal, determinante $2\times 2$, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas. La literatura de referencia —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— formula el problema a trav\'es de enteros gaussianos en $\Z[i]$, curvas el\'ipticas y simetr\'ias de los factores primos del centro $E = L^2$.
+
+En el programa MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$, centros con tres factores primos $p, q, r \equiv 1 \pmod 4$), la Secci\'on 8.10 (\path{FORMAL_N3/AuditoriaSeccion8_10.lean}) audita los cierres de Posici\'on I y la reducci\'on por simetr\'ia en Posici\'on II ($\omega_p = -1$), donde los par\'ametros gaussianos $(S, J)$ y $(T, K)$ asociados a los primos $q$ y $r$ se acoplan con el par $(R_p, I_p)$ y el signo $\varepsilon_p \in \{\pm 1\}$ en la cantidad diof\'antica
+\[
+D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = \varepsilon_p I_p (TS + KJ) + R_p (KS - TJ).
+\]
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#592 de MILO, \texttt{simetria\_Dp\_posII\_qr}).}
+\emph{Para cualesquiera siete enteros $R_p, I_p, \varepsilon_p, S, J, T, K \in \Z$, se verifica la identidad polinomial exacta:}
+\[
+\varepsilon_p I_p (TS + KJ) + R_p (KS - TJ) = -\Big((-\varepsilon_p) I_p (ST + JK) + R_p (JT - SK)\Big),
+\]
+\emph{es decir, $D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = -D_p(R_p, I_p, -\varepsilon_p, T, K, S, J)$.}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado certifica incondicionalmente la antisimetr\'ia exacta de $D_p$ bajo el intercambio $(S, J) \leftrightarrow (T, K)$ acompa\~nado de $\varepsilon_p \mapsto -\varepsilon_p$, as\'i como la invariancia de $D_p^2$ y de toda condici\'on de divisibilidad $d \mid D_p$. No cierra por s\'i solo la Posici\'on II completa, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Estructura bilineal, involuci\'on e invariancia aritm\'etica}
+
+La raz\'on profunda de la identidad del Teorema \#592 reside en la descomposici\'on de $D_p$ como suma de dos bloques bilineales sobre los vectores $u = (S, J) \in \Z^2$ y $v = (T, K) \in \Z^2$:
+\[
+D_p = \varepsilon_p I_p \langle u, v \rangle + R_p \det\!\begin{pmatrix} S & T \\ J & K \end{pmatrix},
+\]
+donde $\langle u, v \rangle = ST + JK$ es el producto escalar eucl\'ideo (sim\'etrico) y $\det(u, v) = SK - JT$ es el determinante $2\times 2$ (antisim\'etrico). Consideremos la involuci\'on $\tau : \Z^7 \to \Z^7$ definida por
+\[
+\tau(R_p, I_p, \varepsilon_p, S, J, T, K) = (R_p, I_p, -\varepsilon_p, T, K, S, J).
+\]
+Al aplicar $\tau$, cada uno de los dos sumandos invierte su signo por un mecanismo distinto y complementario (Motor 2):
+\begin{enumerate}
+\item En el primer sumando, $\langle v, u \rangle = \langle u, v \rangle$ es invariante, mientras que el signo $\varepsilon_p$ cambia a $-\varepsilon_p$, produciendo el factor global $-1$.
+\item En el segundo sumando, $R_p$ permanece fijo, mientras que el determinante cambia de signo: $\det(v, u) = JT - SK = -(SK - JT) = -\det(u, v)$.
+\end{enumerate}
+Al cambiar ambos sumandos por el mismo factor $-1$, la suma total satisface $D_p \circ \tau = -D_p$.
+
+Esta antisimetr\'ia implica consecuencias aritm\'eticas inmediatas (Motores 1 y 3):
+\begin{itemize}
+\item \textbf{Involuci\'on ($\tau^2 = \mathrm{id}$):} aplicar $\tau$ dos veces recupera exactamente los par\'ametros originales y satisface $D_p + (D_p \circ \tau) = 0$.
+\item \textbf{Invariancia de cuadrados y divisibilidad:} como $(-x)^2 = x^2$ y $d \mid (-x) \iff d \mid x$ en $\Z$, tanto el cuadrado $D_p^2$ como el conjunto de divisores enteros de $D_p$ (en particular las congruencias $D_p \equiv 0 \pmod d$ y las cotas $|D_p| \ge B$) son estrictamente invariantes bajo $\tau$.
+\end{itemize}
+En consecuencia, cualquier obstrucci\'on diof\'antica formulada sobre $D_p^2$, $|D_p|$ o $d \mid D_p$ para una rama con signo $\varepsilon_p = +1$ se traslada autom\'aticamente a la rama sim\'etrica $q \leftrightarrow r$ con signo $\varepsilon_p = -1$, reduciendo exactamente a la mitad el n\'umero de casos independientes en Posici\'on II.
+
+\section{Testigo num\'erico no nulo, interpretaci\'on gaussiana y necesidad del cambio de signo}
+
+La antisimetr\'ia del Teorema \#592 admite una interpretaci\'on estructural inmediata en el anillo de enteros gaussianos $\Z[i]$. Si asociamos a los par\'ametros $(R_p, I_p, \varepsilon_p)$, $(S, J)$ y $(T, K)$ los tres enteros gaussianos
+\[
+w = R_p + i\,\varepsilon_p I_p, \qquad z_q = S + iJ, \qquad z_r = T + iK,
+\]
+entonces el producto $\overline{z_q}\,z_r = (S - iJ)(T + iK) = (ST + JK) + i(SK - JT)$ agrupa simult\'aneamente el producto escalar sim\'etrico y el determinante antisim\'etrico. Multiplicando por $w$ y tomando la parte imaginaria se obtiene exactamente
+\[
+\mathrm{Im}\big(w\,\overline{z_q}\,z_r\big) = \varepsilon_p I_p (ST + JK) + R_p (SK - JT) = D_p.
+\]
+Bajo la involuci\'on $\tau$, el intercambio $z_q \leftrightarrow z_r$ conjuga $\overline{z_q}\,z_r$ en $\overline{z_r}\,z_q = \overline{\overline{z_q}\,z_r}$, mientras que la inversi\'on $\varepsilon_p \mapsto -\varepsilon_p$ conjuga $w$ en $\overline{w}$. Como la conjugaci\'on compleja es un automorfismo de anillos de $\Z[i]$, el producto completo $w\,\overline{z_q}\,z_r$ se transforma en su conjugado $\overline{w\,\overline{z_q}\,z_r}$, cuya parte imaginaria cambia exactamente de signo.
+
+Para comprobar la no trivialidad de la identidad y la necesidad estricta de invertir $\varepsilon_p \mapsto -\varepsilon_p$, el Motor 4 certifica el testigo $(R_p, I_p, \varepsilon_p, S, J, T, K) = (3, 2, 1, 5, 1, 7, 2)$ (Tabla~1).
+
+\begin{center}
+\tablacaption{Tabla 1: Auditor\'ia exacta del testigo $(R_p, I_p, S, J, T, K) = (3, 2, 5, 1, 7, 2)$ en SymPy y Lean 4.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrl}
+\hline
+Evaluaci\'on & $\varepsilon_p$ & Bloque sim. & Bloque det. & $D_p$ & Observaci\'on \\
+\hline
+Original $(S,J; T,K)$ & $+1$ & $+74$ & $+9$ & $+83$ & $2(35+2) + 3(10-7)$ \\
+Sim\'etrica $\tau$ ($q \leftrightarrow r$, $-\varepsilon_p$) & $-1$ & $-74$ & $-9$ & $-83$ & $-D_p$ exacto ($D_p^2 = 6889$) \\
+Sin invertir $\varepsilon_p$ ($q \leftrightarrow r$, $+\varepsilon_p$) & $+1$ & $+74$ & $-9$ & $+65$ & $65 \ne -83$ (rompe simetr\'ia) \\
+\hline
+\end{tabular}}
+\end{center}
+
+Sin invertir $\varepsilon_p$, el primer bloque conserva $+74$ mientras el segundo cambia a $-9$, destruyendo tanto el signo opuesto ($65 \ne -83$) como la invariancia de $D_p^2$ ($65^2 = 4225 \ne 6889 = 83^2$). En el plano gaussiano, esto equivale a conjugar $\overline{z_q}\,z_r$ sin conjugar $w$, rompiendo la acci\'on del automorfismo de conjugaci\'on sobre el producto $w\,\overline{z_q}\,z_r$.
+
+De manera complementaria, la parte real $C_p = \mathrm{Re}(w\,\overline{z_q}\,z_r) = R_p (ST + JK) - \varepsilon_p I_p (SK - JT)$ permanece estrictamente invariante bajo $\tau$: en el testigo $(3, 2, 1, 5, 1, 7, 2)$ se obtiene $C_p = 3 \cdot 37 - 2 \cdot 3 = 105$, y se verifica la identidad exacta de norma multiplicativa de Brahmagupta--Fibonacci:
+\[
+C_p^2 + D_p^2 = 105^2 + 83^2 = 11{,}025 + 6{,}889 = 17{,}914 = (3^2 + 2^2)(5^2 + 1^2)(7^2 + 2^2) = 13 \cdot 26 \cdot 53.
+\]
+Bajo $\tau$, el par $(C_p, D_p) = (105, 83)$ se transforma en $(105, -83)$, preservando t\'ermino a t\'ermino tanto la norma $17{,}914$ como los dos cuadrados individuales $C_p^2 = 11{,}025$ y $D_p^2 = 6{,}889$. En la clasificaci\'on de signos de la Posici\'on II ($\omega_p = -1$) dentro de la Secci\'on 8.10 de MILO, esta involuci\'on identifica can\'onicamente toda rama $(q, r, \varepsilon_p = +1)$ con la rama dual $(r, q, \varepsilon_p = -1)$, evitando duplicar el an\'alisis diof\'antico y asegurando que toda reducci\'on modular sobre $D_p$ se transfiera de manera autom\'atica e incondicional.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los m\'odulos \path{Teorema592SimetriaDp.lean} y \path{Teorema592SimetriaDpVerificado.lean} utilizan el import m\'inimo \path{Mathlib.Tactic.Ring} y compilan en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~2).
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.8cm}p{3.8cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_592_simetria_Dp_posII_qr} & Teorema \#592: $D_p = -D_p \circ \tau$ & \texttt{[propext, Quot.sound]} \\
+\path{motor1_involucion_doble} & Involuci\'on $\tau^2 = \mathrm{id}$ y $D_p + (D_p \circ \tau) = 0$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_descomposicion_bilineal} & Cambio de signo de cada bloque bilineal & \texttt{[propext, Quot.sound]} \\
+\path{motor3_invariancia_cuadrado_y_divisibilidad} & Invariancia de $D_p^2$ y de $d \mid D_p$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_testigo_y_necesidad_signo} & Testigo $83 / -83 / 65$ y necesidad de $-\varepsilon_p$ & \texttt{0} axiomas \\
+\path{teorema_maestro_592} & Conjunci\'on maestra de \#592 y Motores 1--4 & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO810} Proyecto MILO, \emph{Auditor\'ia Secci\'on 8.10}, archivo \path{FORMAL_N3/AuditoriaSeccion8_10.lean}, l\'ineas 82--87 (2026).
+\bibitem{Demo592} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#592 de MILO (\texttt{simetria\_Dp\_posII\_qr})}, documento adjunto \path{Demostracion_Completa_Teorema_592.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#592 de MILO}\\[0.5em]
+{\large Simetr\'ia antisim\'etrica $q \leftrightarrow r$ de $D_p$ en Posici\'on II (\texttt{simetria\_Dp\_posII\_qr})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on detallada y autocontenida del Teorema \#592 del \'Indice Maestro de MILO (\path{simetria_Dp_posII_qr}), procedente de \path{FORMAL_N3/AuditoriaSeccion8_10.lean} (l\'ineas 83--87), dentro del programa de investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En la Posici\'on II ($\omega_p = -1$) del Nivel 3 ($N_3$), los factores primos $q$ y $r$ del centro desempe\~nan papeles duales representados por las parejas enteras $(S, J)$ y $(T, K)$. La cantidad diof\'antica central asociada al primo $p$ es el polinomio en siete variables enteras
+\[
+D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = \varepsilon_p I_p (TS + KJ) + R_p (KS - TJ).
+\]
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#592 y motores estructurales.}
+Para cualesquiera $R_p, I_p, \varepsilon_p, S, J, T, K, d \in \Z$, definimos la involuci\'on $\tau(R_p, I_p, \varepsilon_p, S, J, T, K) = (R_p, I_p, -\varepsilon_p, T, K, S, J)$. Se demuestran:
+\begin{enumerate}
+\item \textbf{(Teorema \#592)} $D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = -D_p(R_p, I_p, -\varepsilon_p, T, K, S, J)$.
+\item \textbf{(Motor 1)} La transformaci\'on $\tau$ es involutiva ($\tau^2 = \mathrm{id}$) y satisface $D_p + (D_p \circ \tau) = 0$.
+\item \textbf{(Motor 2)} Cada uno de los dos sumandos bilineales de $D_p$ invierte su signo de forma independiente bajo $\tau$.
+\item \textbf{(Motor 3)} El cuadrado $D_p^2$ y toda relaci\'on de divisibilidad $d \mid D_p$ son invariantes bajo $\tau$.
+\item \textbf{(Motor 4)} El testigo entero $(3, 2, 1, 5, 1, 7, 2)$ produce $D_p = 83$, $D_p \circ \tau = -83$ y, sin invertir $\varepsilon_p$, $65 \ne -83$, probando la necesidad estricta del cambio $\varepsilon_p \mapsto -\varepsilon_p$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente la antisimetr\'ia $D_p \circ \tau = -D_p$ y sus invariantes aritm\'eticos en Posici\'on II ($\omega_p = -1$). No cierra por s\'i sola el resto de la Secci\'on 8.10, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Expansi\'on algebraica directa del Teorema \#592}
+
+Partimos del miembro derecho del Teorema \#592, correspondiente a $-D_p(\tau(x))$:
+\[
+\mathrm{RHS} = -\Big((-\varepsilon_p) I_p (ST + JK) + R_p (JT - SK)\Big).
+\]
+Aplicando la distributividad del signo negativo respecto de la suma en el anillo conmutativo $\Z$, obtenemos:
+\[
+\mathrm{RHS} = -((-\varepsilon_p) I_p (ST + JK)) - R_p (JT - SK).
+\]
+Usando las leyes de signos $-((-a)b) = ab$ y $-(a - b) = b - a$, resulta:
+\[
+\mathrm{RHS} = \varepsilon_p I_p (ST + JK) + R_p (SK - JT).
+\]
+Finalmente, por la conmutatividad de la multiplicaci\'on en $\Z$ ($ST = TS$, $JK = KJ$, $SK = KS$ y $JT = TJ$):
+\[
+\mathrm{RHS} = \varepsilon_p I_p (TS + KJ) + R_p (KS - TJ) = D_p(R_p, I_p, \varepsilon_p, S, J, T, K) = \mathrm{LHS}.
+\]
+Esto demuestra de forma elemental, exacta y v\'alida sobre cualquier anillo conmutativo (en particular sobre $\Z$) el Teorema \#592.
+
+\section{Paso 2: Involuci\'on $\tau$ y descomposici\'on bilineal (Motores 1 y 2)}
+
+Consideremos la aplicaci\'on $\tau : \Z^7 \to \Z^7$ dada por $\tau(x) = (R_p, I_p, -\varepsilon_p, T, K, S, J)$ para $x = (R_p, I_p, \varepsilon_p, S, J, T, K)$. Componiendo $\tau$ consigo misma:
+\[
+\tau(\tau(R_p, I_p, \varepsilon_p, S, J, T, K)) = (R_p, I_p, -(-\varepsilon_p), S, J, T, K) = (R_p, I_p, \varepsilon_p, S, J, T, K),
+\]
+por lo que $\tau^2 = \mathrm{id}_{\Z^7}$ genera una acci\'on del grupo c\'iclico $\Z/2\Z$ sobre el espacio de par\'ametros. Adem\'as, sumando $D_p(\tau(x))$ a ambos miembros de $D_p(x) = -D_p(\tau(x))$ se obtiene la identidad aditiva $D_p(x) + D_p(\tau(x)) = 0$ (Motor 1).
+
+Para interpretar geom\'etricamente esta antisimetr\'ia, definimos los vectores $u = (S, J) \in \Z^2$ y $v = (T, K) \in \Z^2$, junto con las dos formas bilineales can\'onicas:
+\[
+B_+(u, v) = ST + JK = \langle u, v \rangle, \qquad B_-(u, v) = SK - JT = \det\!\begin{pmatrix} S & T \\ J & K \end{pmatrix}.
+\]
+Es inmediato que $B_+$ es sim\'etrica ($B_+(v, u) = B_+(u, v)$) y $B_-$ es antisim\'etrica ($B_-(v, u) = -B_-(u, v)$). En consecuencia:
+\begin{align*}
+\varepsilon_p I_p B_+(u, v) &= -((-\varepsilon_p) I_p B_+(v, u)),\\
+R_p B_-(u, v) &= -(R_p B_-(v, u)).
+\end{align*}
+Ambos sumandos pertenecen as\'i al mismo subespacio propio (valor propio $-1$) del operador inducido por $\tau$ (Motor 2). De hecho, si introducimos el n\'umero gaussiano $w = R_p + i\,\varepsilon_p I_p \in \Z[i]$ y los enteros gaussianos $z_q = S + iJ$, $z_r = T + iK$, observamos que:
+\[
+\overline{z_q} z_r = (S - iJ)(T + iK) = (ST + JK) + i(SK - JT) = B_+(u, v) + i B_-(u, v).
+\]
+Por tanto,
+\[
+D_p = \mathrm{Im}\big((R_p + i\,\varepsilon_p I_p)\,\overline{z_q}\,z_r\big) = \varepsilon_p I_p B_+(u, v) + R_p B_-(u, v).
+\]
+Al intercambiar $z_q \leftrightarrow z_r$ se conjuga el producto $\overline{z_q} z_r \mapsto \overline{z_r} z_q = \overline{\overline{z_q} z_r}$, y al cambiar $\varepsilon_p \mapsto -\varepsilon_p$ se conjuga tambi\'en $w \mapsto \overline{w} = R_p - i\,\varepsilon_p I_p$. As\'i, el producto completo $w\,\overline{z_q} z_r$ se transforma en su conjugado $\overline{w\,\overline{z_q} z_r}$, cuya parte imaginaria cambia exactamente de signo: $\mathrm{Im}(\overline{z}) = -\mathrm{Im}(z)$. Esta lectura gaussiana explica de un solo golpe por qu\'e el intercambio $q \leftrightarrow r$ debe acompa\~narse obligatoriamente de $\varepsilon_p \mapsto -\varepsilon_p$.
+
+\section{Paso 3: Invariancia de $D_p^2$ y de toda divisibilidad $d \mid D_p$ (Motor 3)}
+
+Sea $x = (R_p, I_p, \varepsilon_p, S, J, T, K) \in \Z^7$ y $y = \tau(x)$. Por el Paso~1 sabemos $D_p(x) = -D_p(y)$.
+\begin{enumerate}
+\item \emph{Invariancia del cuadrado:}
+\[
+D_p(x)^2 = (-D_p(y))^2 = (-1)^2 D_p(y)^2 = D_p(y)^2.
+\]
+\item \emph{Invariancia de divisibilidad:} para cualquier entero $d \in \Z$, si $d \mid D_p(x)$ existe $m \in \Z$ con $D_p(x) = dm$, luego $D_p(y) = -D_p(x) = d(-m)$ y $d \mid D_p(y)$. Rec\'iprocamente, si $d \mid D_p(y)$ existe $m' \in \Z$ con $D_p(y) = dm'$, luego $D_p(x) = -D_p(y) = d(-m')$ y $d \mid D_p(x)$.
+\end{enumerate}
+En particular, en la Posici\'on II de MILO, toda ecuaci\'on diof\'antica que involucre $D_p^2$, $|D_p|$ o congruencias $D_p \equiv 0 \pmod d$ (como divisibilidad por $p$, $q$, $r$ o potencias de $2$ y $3$) es id\'entica en $(q, r, +\varepsilon_p)$ y en $(r, q, -\varepsilon_p)$.
+
+M\'as a\'un, la parte real complementaria asociada al mismo producto gaussiano $w\,\overline{z_q}\,z_r$, a saber
+\[
+C_p(R_p, I_p, \varepsilon_p, S, J, T, K) = \mathrm{Re}\big(w\,\overline{z_q}\,z_r\big) = R_p (ST + JK) - \varepsilon_p I_p (SK - JT),
+\]
+es estrictamente \emph{sim\'etrica} bajo $\tau$: $C_p(\tau(x)) = C_p(x)$. Por consiguiente, la identidad de norma multiplicativa de Brahmagupta--Fibonacci en $\Z[i]$,
+\[
+C_p^2 + D_p^2 = |w|^2\,|z_q|^2\,|z_r|^2 = (R_p^2 + \varepsilon_p^2 I_p^2)(S^2 + J^2)(T^2 + K^2),
+\]
+permanece t\'ermino a t\'ermino invariante bajo $\tau$: $C_p^2$ se conserva porque $C_p$ es par, y $D_p^2$ se conserva porque $D_p$ es impar (Teorema \#592). Esta descomposici\'on en parte par $C_p$ y parte impar $D_p$ garantiza que todo el sistema de normas y congruencias de la Posici\'on II es equivariante bajo la acci\'on de $\Z/2\Z$ generada por $\tau$.
+
+\section{Paso 4: Testigo num\'erico exacto y necesidad de $\varepsilon_p \mapsto -\varepsilon_p$ (Motor 4)}
+
+Evaluamos $D_p$ en $(R_p, I_p, \varepsilon_p, S, J, T, K) = (3, 2, 1, 5, 1, 7, 2)$:
+\begin{align*}
+B_+(u, v) &= 7 \cdot 5 + 2 \cdot 1 = 35 + 2 = 37,\\
+B_-(u, v) &= 2 \cdot 5 - 7 \cdot 1 = 10 - 7 = 3,\\
+D_p(3, 2, 1, 5, 1, 7, 2) &= 1 \cdot 2 \cdot 37 + 3 \cdot 3 = 74 + 9 = 83.
+\end{align*}
+Bajo la involuci\'on $\tau$ ($\varepsilon_p = -1$, $(S,J) = (7,2)$, $(T,K) = (5,1)$):
+\[
+D_p(3, 2, -1, 7, 2, 5, 1) = (-1) \cdot 2 \cdot 37 + 3 \cdot (-3) = -74 - 9 = -83 = -D_p(3, 2, 1, 5, 1, 7, 2).
+\]
+En cambio, si intercambiamos $(S, J) \leftrightarrow (T, K)$ manteniendo fijo $\varepsilon_p = +1$:
+\[
+D_p(3, 2, 1, 7, 2, 5, 1) = 1 \cdot 2 \cdot 37 + 3 \cdot (-3) = 74 - 9 = 65 \ne -83.
+\]
+La Tabla~1 resume esta comparaci\'on aritm\'etica exacta, verificada en SymPy y Lean 4.
+
+\begin{center}
+\tablacaption{Tabla 1: Comparaci\'on exacta de las tres evaluaciones del testigo $(3, 2, 5, 1, 7, 2)$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrl}
+\hline
+Configuraci\'on & $\varepsilon_p$ & $\varepsilon_p I_p B_+$ & $R_p B_-$ & $D_p$ & $D_p^2$ & Resultado \\
+\hline
+Base $(S,J; T,K)$ & $+1$ & $+74$ & $+9$ & $+83$ & $6889$ & Referencia \\
+Involuci\'on $\tau$ & $-1$ & $-74$ & $-9$ & $-83$ & $6889$ & Antisimetr\'ia exacta \\
+Sin cambio de $\varepsilon_p$ & $+1$ & $+74$ & $-9$ & $+65$ & $4225$ & Falla ($65 \ne -83$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+Adem\'as, sobre este mismo testigo, la parte real complementaria $C_p = R_p B_+ - \varepsilon_p I_p B_-$ toma el valor exacto $C_p = 3 \cdot 37 - 1 \cdot 2 \cdot 3 = 111 - 6 = 105$, tanto antes como despu\'es de aplicar $\tau$ ($3 \cdot 37 - (-1) \cdot 2 \cdot (-3) = 111 - 6 = 105$). Comprobamos la identidad de norma de Brahmagupta--Fibonacci:
+\begin{align*}
+C_p^2 + D_p^2 &= 105^2 + 83^2 = 11{,}025 + 6{,}889 = 17{,}914,\\
+|w|^2\,|z_q|^2\,|z_r|^2 &= (3^2 + 2^2)(5^2 + 1^2)(7^2 + 2^2) = 13 \cdot 26 \cdot 53 = 17{,}914.
+\end{align*}
+Por el contrario, cuando se omite el cambio de signo $\varepsilon_p \mapsto -\varepsilon_p$, se obtiene $D_p' = 65$ y $C_p' = 3 \cdot 37 - 1 \cdot 2 \cdot (-3) = 117$, cuya suma de cuadrados sigue siendo $117^2 + 65^2 = 13{,}689 + 4{,}225 = 17{,}914$ (porque las normas individuales de $w, z_q, z_r$ no cambian), pero se altera la descomposici\'on en parte real e imaginaria: $(105, 83) \mapsto (117, 65) \ne (105, -83)$. Esto confirma de modo concluyente que la involuci\'on correcta en Posici\'on II exige simult\'aneamente el intercambio $(S, J) \leftrightarrow (T, K)$ y la inversi\'on $\varepsilon_p \mapsto -\varepsilon_p$.
+
+Para completar la auditor\'ia num\'erica, la Tabla~2 muestra el comportamiento de $D_p$ y $C_p$ sobre dos testigos adicionales (uno con par\'ametros negativos y otro degenerado con $B_- = 0$), verificados exactamente en SymPy.
+
+\begin{center}
+\tablacaption{Tabla 2: Auditor\'ia adicional de la involuci\'on $\tau$ sobre testigos complementarios.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrl}
+\hline
+Testigo $(R_p, I_p, \varepsilon_p, S, J, T, K)$ & $B_+$ & $B_-$ & $D_p$ & $D_p \circ \tau$ & Verificaci\'on \\
+\hline
+$(3, 2, 1, 5, 1, 7, 2)$ & $37$ & $3$ & $+83$ & $-83$ & $D_p + D_p \circ \tau = 0$ \\
+$(4, -3, 1, -2, 5, 3, 1)$ & $-1$ & $-17$ & $-65$ & $+65$ & $D_p + D_p \circ \tau = 0$ \\
+$(5, 2, 1, 3, 4, 3, 4)$ & $25$ & $0$ & $+50$ & $-50$ & $B_- = 0$, signo puro por $\varepsilon_p$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Observaci\'on sobre el caso degenerado.} En la tercera fila de la Tabla~2, los vectores coinciden ($u = v = (3, 4)$), por lo que el determinante $B_-(u, v) = 3 \cdot 4 - 4 \cdot 3 = 0$ se anula y toda la contribuci\'on proviene del producto escalar $B_+(u, v) = 3^2 + 4^2 = 25$; aun as\'i, la inversi\'on $\varepsilon_p \mapsto -\varepsilon_p$ garantiza $D_p = +50 \mapsto -50 = -D_p$. Rec\'iprocamente, cuando $u \perp v$ ($B_+(u, v) = 0$), la inversi\'on de signo proviene exclusivamente de la antisimetr\'ia del determinante $B_-(v, u) = -B_-(u, v)$.
+
+En el contexto global de la Secci\'on 8.10 de MILO (\path{FORMAL_N3/AuditoriaSeccion8_10.lean}), la simetr\'ia $q \leftrightarrow r$ de la Posici\'on II ($\omega_p = -1$) desempe\~na el papel estructural de puente entre las dos ramas de signo $\varepsilon_p = +1$ y $\varepsilon_p = -1$: cualquier identidad de congruencia $D_p \equiv 0 \pmod d$, cualquier cota inferior sobre $|D_p|$ o $D_p^2$, y cualquier obstrucci\'on cuadr\'atica sobre $D_p^2$ demostrada para una elecci\'on ordenada de $(q, r)$ con $\varepsilon_p = +1$ queda autom\'aticamente certificada para el par permutado $(r, q)$ con $\varepsilon_p = -1$ sin necesidad de repetir la prueba ni duplicar los casos del manuscrito.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta de \path{Teorema592SimetriaDp.lean} (extracto puro de \path{simetria_Dp_posII_qr}) y \path{Teorema592SimetriaDpVerificado.lean} (Motores 1--4 y Teorema Maestro), compilados en serie con Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.8cm}p{3.8cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_592_simetria_Dp_posII_qr} & Paso 1: identidad $D_p = -D_p \circ \tau$ & \texttt{[propext, Quot.sound]} \\
+\path{motor1_involucion_doble} & Paso 2: involuci\'on $\tau^2 = \mathrm{id}$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_descomposicion_bilineal} & Paso 2: bloques $B_+$ y $B_-$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_invariancia_cuadrado_y_divisibilidad} & Paso 3: invariancia de $D_p^2$ y $d \mid D_p$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_testigo_y_necesidad_signo} & Paso 4: testigo $83 / -83 / 65$ & \texttt{0} axiomas \\
+\path{teorema_maestro_592} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#592 (\path{simetria_Dp_posII_qr}). El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

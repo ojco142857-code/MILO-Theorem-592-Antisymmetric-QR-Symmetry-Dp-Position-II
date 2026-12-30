@@ -1,0 +1,12 @@
+[2026-12-29] Compilación Lean 4.36.0 + Mathlib (LEAN_NUM_THREADS=1, -j 1)
+Comando 1: lean -j 1 -o /tmp/t592_build/Teorema592SimetriaDp.olean Teorema592SimetriaDp.lean
+T592_EXIT_1=0
+
+Comando 2: lean -j 1 -o /tmp/t592_build/Teorema592SimetriaDpVerificado.olean Teorema592SimetriaDpVerificado.lean
+'MILO.Teorema592.teorema_592_simetria_Dp_posII_qr' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema592.motor1_involucion_doble' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema592.motor2_descomposicion_bilineal' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema592.motor3_invariancia_cuadrado_y_divisibilidad' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema592.motor4_testigo_y_necesidad_signo' does not depend on any axioms
+'MILO.Teorema592.teorema_maestro_592' depends on axioms: [propext, Quot.sound]
+T592_EXIT_2=0
